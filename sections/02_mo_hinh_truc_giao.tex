@@ -1,0 +1,29 @@
+% ==============================================================================
+% CHƯƠNG 2: MÔ HÌNH NHÂN TỐ TRỰC GIAO
+% Slide nguồn: mi4024-ptsl/mhnttg.tex
+% Phụ trách: [Điền tên thành viên]
+% ==============================================================================
+\chapter{Mô hình nhân tố trực giao}
+
+\section{Phương trình mô hình đại số}
+% TODO: Chuyển nội dung từ mhnttg.tex.
+Xét vector ngẫu nhiên quan sát được $\vect{X}\T = (X_1, \dots, X_p)$ với $\E(\vect{X}) = \vect{\mu}$ và $\Cov(\vect{X}) = \mat{\Sigma}$. Mô hình nhân tố trực giao có dạng:
+\begin{equation}
+    \vect{X} - \vect{\mu} = \mat{L}\vect{F} + \vect{\varepsilon}.
+\end{equation}
+\textit{[Bổ sung diễn giải kích thước ma trận và ý nghĩa từng thành phần $l_{ij}, F_j, \varepsilon_i$.]}
+
+\section{Các giả định thống kê của mô hình trực giao}
+% TODO: Nêu rõ E(F)=0, Cov(F)=I, E(\varepsilon)=0, Cov(\varepsilon)=\Psi, Cov(\varepsilon, F)=0.
+\textit{[Nội dung Mục 2.2 -- chuyển thể từ \texttt{mhnttg.tex}.]}
+
+\section{Phân tách ma trận hiệp phương sai và tính cộng đồng}
+% TODO: Chứng minh \Sigma = L L^T + \Psi, Cov(X, F) = L, định nghĩa h_i^2, \psi_i, ví dụ không tồn tại nghiệm thích hợp và tính bất biến qua phép quay trực giao.
+\begin{proposition}[Cấu trúc hiệp phương sai của mô hình nhân tố trực giao]
+    Với mô hình nhân tố trực giao, ta có:
+    \begin{enumerate}
+        \item $\Cov(\vect{X}) = \mat{\Sigma} = \mat{L}\mat{L}\T + \mat{\Psi}$, tức $\Var(X_i) = h_i^2 + \psi_i$ và $\Cov(X_i, X_k) = \sum_{j=1}^m l_{ij} l_{kj}$.
+        \item $\Cov(\vect{X}, \vect{F}) = \mat{L}$, tức $\Cov(X_i, F_j) = l_{ij}$.
+    \end{enumerate}
+\end{proposition}
+\textit{[Bổ sung chứng minh chi tiết và ví dụ minh họa từ \texttt{mhnttg.tex}.]}

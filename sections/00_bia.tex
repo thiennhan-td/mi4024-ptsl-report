@@ -1,0 +1,43 @@
+% ==============================================================================
+% TRANG BÌA CHUẨN ĐẠI HỌC BÁCH KHOA HÀ NỘI (KHUNG ĐÔI ĐEN TRẮNG, TỐI GIẢN)
+% Đặt logo_hust.png vào thư mục figures/ nếu muốn hiển thị logo HUST
+% ==============================================================================
+\begin{titlepage}
+    % Khung viền đôi cổ điển chuẩn luận văn / báo cáo HUST
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2pt]
+            ($(current page.north west)+(2.2cm,-1.8cm)$)
+            rectangle
+            ($(current page.south east)+(-1.6cm,1.8cm)$);
+        \draw[line width=0.6pt]
+            ($(current page.north west)+(2.35cm,-1.95cm)$)
+            rectangle
+            ($(current page.south east)+(-1.75cm,1.95cm)$);
+    \end{tikzpicture}
+
+    \centering
+    \vspace*{0.6cm}
+    {\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[6pt]
+    {\normalsize\bfseries KHOA TOÁN -- TIN}\\[1.2cm]
+
+    \IfFileExists{figures/logo_hust.png}{%
+        \includegraphics[height=2.6cm]{logo_hust.png}\\[1.4cm]
+    }{\vspace{1.8cm}}
+
+    {\Large\bfseries BÁO CÁO BÀI TẬP LỚN}\\[0.4cm]
+    {\large\bfseries HỌC PHẦN: PHÂN TÍCH SỐ LIỆU (MI4024)}\\[1.6cm]
+
+    {\Large\bfseries CHƯƠNG 9: PHÂN TÍCH NHÂN TỐ}\\[8pt]
+    {\large\bfseries VÀ SUY LUẬN THỐNG KÊ CHO CÁC MA TRẬN\\
+    HIỆP PHƯƠNG SAI CÓ CẤU TRÚC}\\[2.2cm]
+
+    \begin{tabular}{>{\bfseries}l l}
+        Giảng viên hướng dẫn: & [Điền tên GVHD] \\[6pt]
+        Mã lớp bài tập:       & [Điền mã lớp BT] \\[6pt]
+        Nhóm thực hiện:       & Nhóm 3 \\
+    \end{tabular}
+
+    \vfill
+    {\normalsize\bfseries HÀ NỘI, \textit{[THÁNG ... NĂM ...]}}
+    \vspace*{0.6cm}
+\end{titlepage}

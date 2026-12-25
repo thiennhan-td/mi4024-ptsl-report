@@ -1,0 +1,69 @@
+\documentclass[12pt, a4paper, oneside]{report}
+
+% Nạp cấu hình chuẩn HUST tối giản
+\input{preamble}
+
+\begin{document}
+
+% ==============================================================================
+% PHẦN MỞ ĐẦU (Đánh số trang La Mã)
+% ==============================================================================
+\pagenumbering{roman}
+\input{sections/00_bia}
+
+\clearpage
+\input{sections/00_loi_mo_dau}
+
+\clearpage
+\input{sections/00_danh_gia_nhom}
+
+\clearpage
+\tableofcontents
+\clearpage
+% Bỏ comment 2 dòng dưới nếu cần Danh mục hình vẽ và Danh mục bảng biểu
+% \listoffigures
+% \listoftables
+% \clearpage
+
+% ==============================================================================
+% NỘI DUNG CHÍNH (Đánh số trang Ả Rập từ 1)
+% ==============================================================================
+\pagenumbering{arabic}
+
+% --- Chương 1: Giới thiệu (khớp gt.tex) ---
+\input{sections/01_gioi_thieu}
+
+% --- Chương 2: Mô hình nhân tố trực giao (khớp mhnttg.tex) ---
+\input{sections/02_mo_hinh_truc_giao}
+
+% --- Chương 3: Các phương pháp ước lượng (4 file nhỏ) ---
+\chapter{Các phương pháp ước lượng}
+\input{sections/03_uoc_luong/3_1_pca}
+\input{sections/03_uoc_luong/3_2_pfm}
+\input{sections/03_uoc_luong/3_3_mle}
+\input{sections/03_uoc_luong/3_4_kiem_dinh}
+
+% --- Chương 4: Xoay nhân tố (khớp Rotation.tex) ---
+\input{sections/04_xoay_nhan_to}
+
+% --- Chương 5: Điểm nhân tố (2 file nhỏ) ---
+\chapter{Điểm nhân tố}
+\input{sections/05_diem_nhan_to/5_1_bartlett}
+\input{sections/05_diem_nhan_to/5_2_regression}
+
+% --- Chương 6: Dữ liệu thực tế (3 file nhỏ) ---
+\chapter{Ứng dụng trên dữ liệu thực tế}
+\input{sections/06_du_lieu_thuc_te/6_1_du_lieu_tien_xu_ly}
+\input{sections/06_du_lieu_thuc_te/6_2_kiem_tra_dieu_kien}
+\input{sections/06_du_lieu_thuc_te/6_3_trich_xoay_diem}
+
+% --- Tổng kết ---
+\input{sections/07_tong_ket}
+
+% --- Tài liệu tham khảo ---
+\clearpage
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
