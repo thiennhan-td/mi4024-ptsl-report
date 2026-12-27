@@ -3,13 +3,347 @@
 % Slide nguồn: mi4024-ptsl/Kiem_dinh_mau_lon.tex
 % Phụ trách: [Điền tên thành viên]
 % ==============================================================================
-\section{Kiểm định mẫu lớn cho số lượng nhân tố chung}
+\section{Kiểm định mẫu lớn cho số lượng nhân tố chung}\label{sec:kiem_dinh}
 
+Các phương pháp ước lượng ở những mục trước đều đòi hỏi chọn trước số nhân tố chung $m$.
+Khi giả thiết phân phối chuẩn được chấp nhận, ước lượng hợp lý cực đại cho phép kiểm định
+trực tiếp xem $m$ nhân tố chung đã đủ để giải thích cấu trúc hiệp phương sai của $p$ biến
+quan sát hay chưa \cite{johnson2007applied}. Trong mục này, chỉ số $j=1,\ldots,n$ dùng cho
+quan sát và chỉ số $i,k=1,\ldots,p$ dùng cho biến.
+
+% ------------------------------------------------------------------------------
 \subsection{Giả thuyết kiểm định và thống kê tỷ số hợp lý}
-\textit{[Nội dung xây dựng thống kê tỷ số hợp lý từ \texttt{Kiem\_dinh\_mau\_lon.tex}.]}
 
+\subsubsection{Giả thuyết kiểm định}
+
+Cho $\vect{X}_1,\ldots,\vect{X}_n$ là mẫu ngẫu nhiên độc lập, cùng phân phối
+$N_p(\vect{\mu},\vect{\Sigma})$. Với $m<p$ cho trước, ta kiểm định
+\begin{equation}\label{eq:kd_H0}
+ H_0:\ \underset{(p\times p)}{\vect{\Sigma}}
+      =\underset{(p\times m)}{\mat{L}}\ \underset{(m\times p)}{\mat{L}\T}
+      +\underset{(p\times p)}{\vect{\Psi}}
+ \qquad\text{đối với}\qquad
+ H_1:\ \vect{\Sigma}\ \text{là ma trận xác định dương bất kỳ},
+\end{equation}
+trong đó $\vect{\Psi}=\diag(\psi_1,\ldots,\psi_p)$ chứa các phương sai đặc trưng.
+Ký hiệu $\mat{S}$ là ma trận hiệp phương sai mẫu với mẫu số $n-1$ và
+\begin{equation}\label{eq:kd_Sn}
+ \mat{S}_n=\frac1n\sum_{j=1}^{n}(\vect{x}_j-\bar{\vect{x}})(\vect{x}_j-\bar{\vect{x}})\T
+          =\frac{n-1}{n}\mat{S}.
+\end{equation}
+
+Hai giả thuyết đối lập nhau ở \emph{ràng buộc đặt lên các phần tử ngoài đường chéo} của
+$\vect{\Sigma}$. Dưới $H_0$, mọi hiệp phương sai giữa hai biến khác nhau chỉ được tạo ra
+bởi $m$ nhân tố chung; dưới $H_1$, các hiệp phương sai được tự do. Bảng~\ref{tab:kd_H0H1}
+tóm tắt sự khác biệt này.
+
+\begin{table}[H]
+\centering
+\caption{So sánh hai giả thuyết của kiểm định}\label{tab:kd_H0H1}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{p{3.6cm}p{5.4cm}p{4.6cm}}
+\toprule
+ & $H_0$: mô hình $m$ nhân tố & $H_1$: mô hình tổng quát\\
+\midrule
+Cấu trúc của $\vect{\Sigma}$
+ & $\sigma_{ik}=\sum_{j=1}^{m}\ell_{ij}\ell_{kj}$ với $i\neq k$;\newline
+   $\sigma_{ii}=h_i^2+\psi_i$
+ & Mỗi $\sigma_{ik}$ tự do, chỉ cần $\vect{\Sigma}$ xác định dương\\
+Nguồn gốc tương quan giữa hai biến & Chỉ do $m$ nhân tố chung & Không giả định\\
+Số tham số tự do & $pm+p-m(m-1)/2$ & $p(p+1)/2$\\
+Ước lượng của $\vect{\Sigma}$ & $\hat{\vect{\Sigma}}_0=\hat{\mat{L}}\hat{\mat{L}}\T+\hat{\vect{\Psi}}$ & $\hat{\vect{\Sigma}}_1=\mat{S}_n$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Như vậy $H_0$ khẳng định $m$ nhân tố chung là \emph{đủ} để giải thích mọi tương quan giữa
+các biến. Nếu $H_0$ sai thì cần nhiều hơn $m$ nhân tố. Do lớp ma trận dưới $H_0$ nằm trong
+lớp ma trận dưới $H_1$, phép kiểm định thực chất đo xem khi bỏ ràng buộc $m$ nhân tố thì
+khả năng giải thích dữ liệu tăng thêm bao nhiêu.
+
+\subsubsection{Hai giá trị cực đại của hàm hợp lý}
+
+Thay $\hat{\vect{\mu}}=\bar{\vect{x}}$ vào hàm hợp lý của mô hình chuẩn (mục 3.3) và dùng
+đẳng thức $\sum_j(\vect{x}_j-\bar{\vect{x}})\T\vect{\Sigma}^{-1}(\vect{x}_j-\bar{\vect{x}})
+=n\tr(\vect{\Sigma}^{-1}\mat{S}_n)$, ta được
+\begin{equation}\label{eq:kd_lik}
+ L(\bar{\vect{x}},\vect{\Sigma})=C\,|\vect{\Sigma}|^{-n/2}
+ e^{-\frac n2\tr\left(\vect{\Sigma}^{-1}\mat{S}_n\right)},
+ \qquad C=(2\pi)^{-np/2}.
+\end{equation}
+
+\emph{Dưới $H_1$}, cực đại đạt tại $\hat{\vect{\Sigma}}_1=\mat{S}_n$. Khi đó
+$\tr(\mat{S}_n^{-1}\mat{S}_n)=\tr(\mat{I}_p)=p$, nên
+\begin{equation}\label{eq:kd_L1}
+ L_1=C\,|\mat{S}_n|^{-n/2}e^{-np/2}.
+\end{equation}
+
+\emph{Dưới $H_0$}, thay ước lượng hợp lý cực đại
+$\hat{\vect{\Sigma}}_0=\hat{\mat{L}}\hat{\mat{L}}\T+\hat{\vect{\Psi}}$ của mục 3.3:
+\begin{equation}\label{eq:kd_L0}
+ L_0=C\,|\hat{\vect{\Sigma}}_0|^{-n/2}
+ e^{-\frac n2\tr\left(\hat{\vect{\Sigma}}_0^{-1}\mat{S}_n\right)}.
+\end{equation}
+
+\subsubsection{Thống kê tỷ số hợp lý}
+
+Đặt $\Lambda=L_0/L_1$ và $t=\tr(\hat{\vect{\Sigma}}_0^{-1}\mat{S}_n)$. Hằng số $C$ triệt tiêu,
+do đó
+\[
+ \Lambda=\frac{|\hat{\vect{\Sigma}}_0|^{-n/2}e^{-nt/2}}{|\mat{S}_n|^{-n/2}e^{-np/2}}
+ =\left(\frac{|\hat{\vect{\Sigma}}_0|}{|\mat{S}_n|}\right)^{-n/2}e^{-n(t-p)/2}.
+\]
+Lấy logarit tự nhiên rồi nhân với $-2$:
+\begin{equation}\label{eq:kd_LR}
+ -2\ln\Lambda=n\ln\frac{|\hat{\vect{\Sigma}}_0|}{|\mat{S}_n|}+n\,(t-p).
+\end{equation}
+
+\paragraph{Ý nghĩa của $\Lambda$.} Tỷ số hợp lý $\Lambda$ so sánh mức ``khả năng xảy ra''
+của dữ liệu dưới mô hình $m$ nhân tố với mức cao nhất có thể đạt được khi không ràng buộc.
+Vì mô hình dưới $H_0$ là trường hợp riêng của mô hình dưới $H_1$ nên $L_0\le L_1$, tức là
+$0<\Lambda\le1$. Giá trị $\Lambda\approx1$ cho thấy việc ép cấu trúc $m$ nhân tố hầu như
+không làm giảm khả năng giải thích dữ liệu, dữ liệu ủng hộ $H_0$. Ngược lại, $\Lambda$ nhỏ
+cho thấy mô hình $m$ nhân tố giải thích dữ liệu kém hơn rõ rệt.
+
+\paragraph{Ý nghĩa của $-2\ln\Lambda$.} Phép biến đổi $-2\ln\Lambda$ chuyển
+$\Lambda\in(0,1]$ thành một đại lượng không âm (Bảng~\ref{tab:kd_lambda}). Theo định lý
+Wilks, dưới $H_0$ và các điều kiện chính quy (mục~\ref{subsec:kd_dieukien}), khi $n$ lớn
+thống kê $-2\ln\Lambda$ xấp xỉ phân phối $\chi^2_\nu$, với $\nu$ là hiệu số tham số tự do
+giữa hai mô hình. Nhờ đó ta có ngưỡng cụ thể để ra quyết định.
+
+\begin{table}[H]
+\centering
+\caption{Quan hệ giữa $\Lambda$, $-2\ln\Lambda$ và kết luận}\label{tab:kd_lambda}
+\begin{tabular}{ccl}
+\toprule
+$\Lambda$ & $-2\ln\Lambda$ & Kết luận\\
+\midrule
+$=1$ & $=0$ & mô hình $m$ nhân tố khớp hoàn toàn\\
+gần $1$ & nhỏ & chưa có cơ sở bác bỏ $H_0$\\
+gần $0$ & lớn & bác bỏ $H_0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Bậc tự do}
+
+Bậc tự do của kiểm định bằng số tham số tự do dưới $H_1$ trừ số tham số tự do dưới $H_0$.
+Ma trận $\vect{\Sigma}$ đối xứng cấp $p$ có $p(p+1)/2$ phần tử khác nhau. Mô hình nhân tố có
+$pm$ hệ số tải và $p$ phương sai đặc trưng. Tuy nhiên, với mọi ma trận trực giao $\mat{T}$,
+\[
+ (\mat{L}\mat{T})(\mat{L}\mat{T})\T=\mat{L}\mat{T}\mat{T}\T\mat{L}\T=\mat{L}\mat{L}\T,
+\]
+nên phải trừ đi $m(m-1)/2$ bậc tự do quay, cũng chính là số ràng buộc mà điều kiện duy nhất
+$\mat{L}\T\vect{\Psi}^{-1}\mat{L}=\vect{\Delta}$ (chéo) áp đặt. Vậy
+\begin{equation}\label{eq:kd_df}
+ \nu=\frac{p(p+1)}{2}-\left[pm+p-\frac{m(m-1)}{2}\right]
+    =\frac{(p-m)^2-p-m}{2}.
+\end{equation}
+Tham số trung bình $\vect{\mu}$ được ước lượng như nhau trong cả hai mô hình nên không ảnh
+hưởng đến $\nu$.
+
+\subsubsection{Rút gọn thống kê kiểm định}
+
+\begin{proposition}\label{prop:kd_trace}
+Tại nghiệm hợp lý cực đại $\hat{\vect{\Sigma}}_0=\hat{\mat{L}}\hat{\mat{L}}\T+\hat{\vect{\Psi}}$
+của mô hình $m$ nhân tố, ta có $\tr\big(\hat{\vect{\Sigma}}_0^{-1}\mat{S}_n\big)=p$.
+\end{proposition}
+
+\begin{proof}
+Với mọi $c>0$, ma trận $c\hat{\vect{\Sigma}}_0=(\sqrt c\,\hat{\mat{L}})(\sqrt c\,\hat{\mat{L}})\T
++c\hat{\vect{\Psi}}$ vẫn có cấu trúc $m$ nhân tố, và
+$(\sqrt c\,\hat{\mat{L}})\T(c\hat{\vect{\Psi}})^{-1}(\sqrt c\,\hat{\mat{L}})
+=\hat{\mat{L}}\T\hat{\vect{\Psi}}^{-1}\hat{\mat{L}}$ vẫn là ma trận chéo. Như vậy
+$c\hat{\vect{\Sigma}}_0$ là một nghiệm hợp lệ với mọi $c>0$. Đặt
+$h(c)=-\frac2n\ln L(\bar{\vect{x}},c\hat{\vect{\Sigma}}_0)$. Từ~\eqref{eq:kd_lik},
+$|c\hat{\vect{\Sigma}}_0|=c^p|\hat{\vect{\Sigma}}_0|$ và
+$(c\hat{\vect{\Sigma}}_0)^{-1}=c^{-1}\hat{\vect{\Sigma}}_0^{-1}$, nên
+\[
+ h(c)=C_0+p\ln c+\frac tc,\qquad h'(c)=\frac pc-\frac t{c^2},
+\]
+trong đó $C_0$ không phụ thuộc $c$. Vì $\hat{\vect{\Sigma}}_0$ cực đại hàm hợp lý nên $h$
+đạt cực tiểu tại $c=1$, là điểm trong của miền $c>0$. Do đó $h'(1)=p-t=0$, tức $t=p$.
+\end{proof}
+
+Mệnh đề~\ref{prop:kd_trace} là một hệ quả của Kết quả 9A.1 trong \cite{johnson2007applied}.
+Thay vào~\eqref{eq:kd_LR}, số hạng $n(t-p)$ triệt tiêu và
+\begin{equation}\label{eq:kd_LR2}
+ -2\ln\Lambda=n\ln\frac{|\hat{\vect{\Sigma}}_0|}{|\mat{S}_n|}
+ =n\ln\frac{|\hat{\mat{L}}\hat{\mat{L}}\T+\hat{\vect{\Psi}}|}{|\mat{S}_n|}.
+\end{equation}
+
+\begin{remark}[Ý nghĩa của dạng rút gọn]
+Thống kê~\eqref{eq:kd_LR2} chỉ còn phụ thuộc vào tỷ số hai \emph{phương sai tổng quát}:
+$|\mat{S}_n|$ đo độ phân tán chung của dữ liệu, còn $|\hat{\mat{L}}\hat{\mat{L}}\T+\hat{\vect{\Psi}}|$
+là phần mà mô hình $m$ nhân tố tái tạo được.
+\begin{itemize}
+ \item Tương quan giữa các biến làm định thức nhỏ đi; chẳng hạn với hai biến
+ $|\vect{\Sigma}|=\sigma_{11}\sigma_{22}(1-\rho^2)$. Mô hình bỏ sót tương quan sẽ cho định thức
+ lớn hơn, nên luôn có $|\hat{\vect{\Sigma}}_0|/|\mat{S}_n|\ge1$ và $-2\ln\Lambda\ge0$.
+ \item Tỷ số xấp xỉ $1$ nghĩa là $m$ nhân tố tái tạo gần đủ cấu trúc hiệp phương sai: thống kê
+ nhỏ, không bác bỏ $H_0$. Tỷ số càng lớn thì mô hình bỏ sót càng nhiều liên hệ giữa các biến.
+ \item Với cùng một tỷ số, $n$ càng lớn thì thống kê càng lớn: mẫu lớn phát hiện được cả những
+ sai lệch nhỏ.
+\end{itemize}
+\end{remark}
+
+% ------------------------------------------------------------------------------
 \subsection{Hiệu chỉnh Bartlett và điều kiện áp dụng}
-\textit{[Nội dung hiệu chỉnh Bartlett và nhận xét khi cỡ mẫu $n$ lớn từ \texttt{Kiem\_dinh\_mau\_lon.tex}.]}
 
+\subsubsection{Hiệu chỉnh Bartlett và quy tắc quyết định}
+
+Bartlett đã chỉ ra rằng xấp xỉ chi bình phương cho phân phối của $-2\ln\Lambda$ được cải thiện
+khi thay hệ số $n$ trong~\eqref{eq:kd_LR2} bằng $n-1-(2p+4m+5)/6$. Thống kê hiệu chỉnh là
+\begin{equation}\label{eq:kd_TB}
+ T_B=\left(n-1-\frac{2p+4m+5}{6}\right)
+ \ln\frac{|\hat{\mat{L}}\hat{\mat{L}}\T+\hat{\vect{\Psi}}|}{|\mat{S}_n|}.
+\end{equation}
+Với $p,m$ cố định, hệ số hiệu chỉnh chia cho $n$ bằng $1-(2p+4m+11)/(6n)$ và tiến tới $1$ khi
+$n\to\infty$, nên hiệu chỉnh chỉ có tác dụng đáng kể khi cỡ mẫu vừa phải.
+
+\begin{definition}[Quy tắc quyết định]
+Dưới $H_0$ và các điều kiện ở mục~\ref{subsec:kd_dieukien}, $T_B$ xấp xỉ phân phối
+$\chi^2_\nu$ với $\nu$ cho bởi~\eqref{eq:kd_df}. Ở mức ý nghĩa $\alpha$, ta bác bỏ $H_0$ nếu
+\[
+ T_B>\chi^2_{\nu,1-\alpha},
+\]
+trong đó $\chi^2_{\nu,1-\alpha}$ là phân vị mức $1-\alpha$ (diện tích đuôi phải bằng $\alpha$).
+Tương đương, bác bỏ $H_0$ khi $p\text{-value}=P(\chi^2_\nu\ge T_{B})<\alpha$.
+\end{definition}
+
+\subsubsection{Điều kiện áp dụng (điều kiện chính quy)}\label{subsec:kd_dieukien}
+
+Xấp xỉ $\chi^2_\nu$ của $T_B$ là một kết quả tiệm cận, chỉ đúng khi các điều kiện sau được
+thỏa mãn:
+\begin{enumerate}
+ \item \textbf{Mẫu:} $\vect{X}_1,\ldots,\vect{X}_n$ độc lập, cùng phân phối chuẩn
+ $N_p(\vect{\mu},\vect{\Sigma})$.
+ \item \textbf{Cỡ mẫu:} $n$ và $n-p$ đủ lớn.
+ \item \textbf{Ma trận mẫu khả nghịch:} $\mat{S}_n$ xác định dương (cần $n>p$), để
+ $|\mat{S}_n|>0$ và lấy được logarit cùng nghịch đảo.
+ \item \textbf{Nhận dạng được:} sau khi cố định phép quay bằng điều kiện duy nhất, bộ tham số
+ $(\mat{L},\vect{\Psi})$ được xác định duy nhất (ít nhất trong một lân cận), và $\nu>0$.
+ \item \textbf{Tham số nằm trong miền trong:} mọi phương sai đặc trưng $\psi_i>0$. Nghiệm có
+ $\hat\psi_i=0$ (trường hợp Heywood) nằm ở biên miền tham số.
+ \item \textbf{Tính trơn:} hàm hợp lý khả vi hai lần, ma trận thông tin Fisher khả nghịch tại
+ tham số thật, và mô hình dưới $H_0$ lồng trong mô hình dưới $H_1$.
+\end{enumerate}
+Khi một trong các điều kiện bị vi phạm, phân phối thực của $T_B$ có thể lệch khỏi $\chi^2_\nu$
+và p-value chỉ mang tính tham khảo.
+
+\subsubsection{Giới hạn số nhân tố có thể kiểm định}
+
+Điều kiện $\nu>0$ tương đương với
+\[
+ (p-m)^2-p-m>0\iff m^2-(2p+1)m+p^2-p>0.
+\]
+Tam thức bậc hai theo $m$ có biệt thức $D=(2p+1)^2-4(p^2-p)=8p+1$ và hai nghiệm
+$m_\pm=\big(2p+1\pm\sqrt{8p+1}\big)/2$. Nghiệm lớn vượt quá $p$, nên với $0\le m<p$ ta phải có
+\begin{equation}\label{eq:kd_mbound}
+ m<\frac{2p+1-\sqrt{8p+1}}{2}.
+\end{equation}
+Chẳng hạn với $p=5$, giới hạn là $(11-\sqrt{41})/2\approx2{,}30$, nên $m=2$ là số nhân tố lớn
+nhất còn kiểm định được; với $m=3$ ta có $\nu=-2$.
+
+\begin{remark}[Lựa chọn số nhân tố]
+Khi $n$ lớn và $m$ nhỏ so với $p$, giả thuyết $H_0$ thường bị bác bỏ, dẫn đến xu hướng giữ lại
+nhiều nhân tố hơn. Tuy nhiên $\hat{\vect{\Sigma}}_0$ có thể đã đủ gần $\mat{S}_n$, nên một nhân tố
+thêm vào dù có ý nghĩa thống kê chưa chắc giúp hiểu thêm dữ liệu. Vì vậy, bên cạnh kết quả kiểm
+định, cần xem xét phần dư $\mat{S}_n-\hat{\vect{\Sigma}}_0$ (cặp biến nào còn sai lệch lớn) và
+khả năng diễn giải của nhân tố mới. Việc không bác bỏ $H_0$ chỉ cho biết dữ liệu tương thích với
+mô hình ở mức ý nghĩa đã chọn; số nhân tố cuối cùng vẫn cần được chọn bằng phán đoán theo mục
+tiêu phân tích.
+\end{remark}
+
+% ------------------------------------------------------------------------------
 \subsection{Ví dụ kiểm định số nhân tố chung}
-\textit{[Nội dung ví dụ kiểm định từ \texttt{Kiem\_dinh\_mau\_lon.tex}.]}
+
+\begin{example}[Kiểm định hai nhân tố chung cho dữ liệu cổ phiếu]\label{ex:kd_97}
+Xét lại dữ liệu tỷ suất sinh lợi tuần của năm cổ phiếu (JP Morgan, Citibank, Wells Fargo,
+Royal Dutch Shell, ExxonMobil) ở mục 3.3, gồm $n=103$ quan sát trên $p=5$ biến. Ta kiểm định
+mô hình $m=2$ nhân tố ở mức $\alpha=0{,}05$ \cite[Ví dụ 9.7]{johnson2007applied}.
+\end{example}
+
+\paragraph{Chuyển sang thang tương quan.} Gọi $\mat{V}=\diag(\sigma_{11},\ldots,\sigma_{pp})$ là
+ma trận đường chéo chứa phương sai của từng biến, khi đó
+$\mat{V}^{1/2}=\diag(\sqrt{\sigma_{11}},\ldots,\sqrt{\sigma_{pp}})$ chứa các độ lệch chuẩn.
+Ước lượng hợp lý cực đại của nó là
+$\hat{\mat{V}}^{1/2}=\diag(\sqrt{\hat\sigma_{11}},\ldots,\sqrt{\hat\sigma_{pp}})$ với
+$\hat\sigma_{ii}=(\mat{S}_n)_{ii}$, và
+$\hat{\mat{V}}^{-1/2}=\diag(1/\sqrt{\hat\sigma_{11}},\ldots,1/\sqrt{\hat\sigma_{pp}})$.
+Nhân $\hat{\mat{V}}^{-1/2}$ vào bên trái chia hàng $i$ cho $\sqrt{\hat\sigma_{ii}}$, nhân vào bên
+phải chia cột $k$ cho $\sqrt{\hat\sigma_{kk}}$, nên
+\[
+ \mat{R}=\hat{\mat{V}}^{-1/2}\mat{S}_n\hat{\mat{V}}^{-1/2},\qquad
+ r_{ik}=\frac{(\mat{S}_n)_{ik}}{\sqrt{\hat\sigma_{ii}\hat\sigma_{kk}}}.
+\]
+Dùng cùng ma trận này cho nghiệm dưới $H_0$ ta được ma trận tương quan tái tạo
+$\hat{\vect{\rho}}=\hat{\mat{V}}^{-1/2}\hat{\vect{\Sigma}}_0\hat{\mat{V}}^{-1/2}
+=\hat{\mat{L}}_z\hat{\mat{L}}_z\T+\hat{\vect{\Psi}}_z$. Vì định thức của tích bằng tích các
+định thức,
+\begin{equation}\label{eq:kd_detratio}
+ \frac{|\hat{\vect{\rho}}|}{|\mat{R}|}
+ =\frac{|\hat{\mat{V}}^{-1/2}|^2\,|\hat{\vect{\Sigma}}_0|}{|\hat{\mat{V}}^{-1/2}|^2\,|\mat{S}_n|}
+ =\frac{|\hat{\vect{\Sigma}}_0|}{|\mat{S}_n|},
+\end{equation}
+tức là có thể tính tỷ số định thức ngay trên thang tương quan, dùng kết quả MLE ước lượng từ
+$\mat{R}$.
+
+\paragraph{Hai ma trận tương quan.} Ma trận tương quan mẫu và ma trận tái tạo bởi mô hình hai
+nhân tố là \cite[tr.~503]{johnson2007applied}
+\[
+\mat{R}=\begin{bmatrix}
+1.000 & 0.632 & 0.510 & 0.115 & 0.154\\
+0.632 & 1.000 & 0.574 & 0.322 & 0.213\\
+0.510 & 0.574 & 1.000 & 0.182 & 0.146\\
+0.115 & 0.322 & 0.182 & 1.000 & 0.683\\
+0.154 & 0.213 & 0.146 & 0.683 & 1.000
+\end{bmatrix},\qquad
+\hat{\vect{\rho}}=\begin{bmatrix}
+1.000 & 0.632 & 0.513 & 0.115 & 0.103\\
+0.632 & 1.000 & 0.572 & 0.322 & 0.246\\
+0.513 & 0.572 & 1.000 & 0.182 & 0.146\\
+0.115 & 0.322 & 0.182 & 1.000 & 0.683\\
+0.103 & 0.246 & 0.146 & 0.683 & 1.000
+\end{bmatrix}.
+\]
+
+\paragraph{Ma trận phần dư.} Lấy ma trận mẫu trừ ma trận tái tạo:
+\[
+\mat{R}-\hat{\vect{\rho}}=\left[\begin{array}{rrrrr}
+0.000 & 0.000 & -0.003 & 0.000 & 0.051\\
+0.000 & 0.000 & 0.002 & 0.000 & -0.033\\
+-0.003 & 0.002 & 0.000 & 0.000 & 0.000\\
+0.000 & 0.000 & 0.000 & 0.000 & 0.000\\
+0.051 & -0.033 & 0.000 & 0.000 & 0.000
+\end{array}\right].
+\]
+Đường chéo bằng $0$ vì $\hat\psi_i=1-\hat h_i^2$. Phần dư \emph{dương}
+($r_{ik}>\hat\rho_{ik}$) nghĩa là mô hình đánh giá thấp liên hệ giữa hai biến: hai biến còn gắn
+với nhau nhiều hơn phần mà các nhân tố chung giải thích, ví dụ JP Morgan và ExxonMobil với
+$+0{,}051$. Phần dư \emph{âm} ($r_{ik}<\hat\rho_{ik}$) nghĩa là mô hình đánh giá quá cao liên hệ
+giữa hai biến, ví dụ Citibank và ExxonMobil với $-0{,}033$. Độ lớn quan trọng hơn dấu: mọi phần
+dư đều có trị tuyệt đối không quá $0{,}051$ và hầu hết xấp xỉ $0$, cho thấy mô hình hai nhân tố
+tái tạo tốt các tương quan.
+
+\paragraph{Tính thống kê Bartlett.} Theo \cite[tr.~503]{johnson2007applied},
+$|\mat{R}|=0{,}17519$ và $|\hat{\vect{\rho}}|=0{,}17898$. Từ~\eqref{eq:kd_detratio},
+\[
+ \frac{|\hat{\vect{\Sigma}}_0|}{|\mat{S}_n|}=\frac{|\hat{\vect{\rho}}|}{|\mat{R}|}
+ =\frac{0{,}17898}{0{,}17519}\approx1{,}0216.
+\]
+Bậc tự do theo~\eqref{eq:kd_df} và thống kê theo~\eqref{eq:kd_TB} lần lượt là
+\begin{align*}
+ \nu&=\frac{(5-2)^2-5-2}{2}=1,\\
+ T_B&=\left(103-1-\frac{2\cdot5+4\cdot2+5}{6}\right)\ln(1{,}0216)
+     \approx98{,}1667\times0{,}02137\approx2{,}10.
+\end{align*}
+
+\paragraph{Kết luận.} Vì $T_B\approx2{,}10<\chi^2_{1;\,0,95}\approx3{,}84$ và
+$P(\chi^2_1\ge2{,}10)\approx0{,}15>0{,}05$, ta chưa đủ bằng chứng bác bỏ mô hình hai nhân tố
+ở mức $5\%$. Tức là có thể áp dụng mô hình hai nhân tố chung (nhân tố thị trường và nhân tố
+ngành / ngân hàng ở mục 3.3) để mô tả cấu trúc tương quan giữa tỷ suất sinh lợi tuần của năm cổ
+phiếu. Cần lưu ý rằng phương sai đặc trưng ước lượng của Royal Dutch Shell bằng $0{,}00$, vi phạm
+điều kiện 5 ở mục~\ref{subsec:kd_dieukien}, nên p-value trên chỉ nên được hiểu như một chỉ báo
+tham khảo. Ngoài ra, với $p=5$ thì $m=2$ đã là số nhân tố lớn nhất còn kiểm định được
+theo~\eqref{eq:kd_mbound}.
